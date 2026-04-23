@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AK Store - CSC Center | All Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link
+        rel="preload"
+        as="image"
+        href="/.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=1200&fm=avif&q=80"
+        imagesrcset="/.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=400&fm=avif&q=80 400w, /.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=800&fm=avif&q=80 800w, /.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=1200&fm=avif&q=80 1200w"
+        imagesizes="(max-width: 650px) 100vw, 650px"
+    >
+    <script src="/akstore24.20260423.js" defer></script>
+    <style>
+        @font-face {
+            font-family: 'SystemUiFallback';
+            src: local('Segoe UI'), local('Arial');
+            font-display: swap;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'SystemUiFallback', 'Segoe UI', system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #0f5c26 0%, #1a7431 50%, #0f5c26 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3);
+        }
+        .header {
+            background: linear-gradient(145deg, #0a3d1a 0%, #1a5c2e 100%);
+            color: white;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 32px;
+        }
+        .header h1 span {
+            background: #ffd700;
+            color: #1a4d2e;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+        .tagline {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 40px;
+            margin-top: 14px;
+            font-size: 13px;
+        }
+        .shop-name {
+            font-size: 14px;
+            margin-top: 10px;
+            color: #ffd700;
+        }
+        .hero-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-top: 18px;
+            border-radius: 20px;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.25);
+        }
+        .flash {
+            background: linear-gradient(95deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Image Slider */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: #1a7431;
+        }
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            background: #1a7431;
+        }
+        .slide-content {
+            width: 100%;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a7431, #0f5c26);
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 10;
+            transition: 0.3s;
+        }
+        .slider-btn:hover { background: #ffd700; color: #1a7431; }
+        .prev { left: 12px; }
+        .next { right: 12px; }
+        .dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .dot.active {
+            background: #ffd700;
+            width: 25px;
+            border-radius: 10px;
+        }
+
+        /* Card Styles for Slides */
+        .poster-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .poster-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a7431;
+            margin-bottom: 5px;
+        }
+        .poster-subtitle {
+            font-size: 14px;
+            color: #f59e0b;
+            margin-bottom: 15px;
+        }
+        .info-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 13px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+        .info-value {
+            color: #1a7431;
+            font-weight: bold;
+        }
+        .green-badge {
+            background: #1a7431;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        .electronics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .elec-item {
+            background: #f0fdf4;
+            padding: 10px 5px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #c8e6c9;
+        }
+        .elec-icon {
+            font-size: 24px;
+        }
+        .elec-name {
+            font-size: 10px;
+            font-weight: bold;
+            color: #1a7431;
+            margin-top: 5px;
+        }
+        .address-text {
+            background: #fef3c7;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-top: 15px;
+        }
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        .tag {
+            background: #e8f5e9;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            color: #1a7431;
+        }
+
+        /* Services Grid - Brown Cards */
+        .services {
+            padding: 24px 18px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            background: #f8fafc;
+        }
+        .service-card {
+            background: linear-gradient(145deg, #8B5A2B, #6B3A1F);
+            border-radius: 24px;
+            padding: 16px 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 1px solid #D2691E;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.3);
+            border-color: #ffd700;
+        }
+        .service-icon {
+            font-size: 40px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            text-shadow: 5px 5px 10px rgba(0,0,0,0.4);
+        }
+        .service-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: white;
+            text-align: center;
+        }
+        .live-badge {
+            background: #dc2626;
+            color: white;
+            font-size: 9px;
+            padding: 3px 12px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .active-badge {
+            background: #059669;
+            color: white;
+            font-size: 9px;
+            padding: 3px 12px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .new-badge {
+            background: #f59e0b;
+            color: white;
+            font-size: 9px;
+            padding: 3px 10px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .order-btn {
+            background: linear-gradient(95deg, #ffd700, #f59e0b);
+            color: #5a2a0a;
+            border: none;
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 6px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .order-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(255,215,0,0.4);
+        }
+        .registration-fee {
+            font-size: 10px;
+            background: rgba(0,0,0,0.3);
+            padding: 2px 8px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+        .payment-note {
+            font-size: 10px;
+            background: #ffd700;
+            color: #5a2a0a;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+        .referral-link {
+            font-size: 9px;
+            background: rgba(0,0,0,0.2);
+            padding: 4px 8px;
+            border-radius: 20px;
+            margin-top: 4px;
+            display: inline-block;
+            word-break: break-all;
+        }
+        .referral-btn {
+            background: linear-gradient(95deg, #25D366, #128C7E);
+            color: white;
+            font-size: 10px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* Other Sections */
+        .aadhar-special, .pan-update-section, .caste-section, .ration-card-section, .pvc-section {
+            margin: 0 18px 24px 18px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+        }
+        .aadhar-special { background: linear-gradient(135deg, #0f5c26, #1a7431); }
+        .pan-update-section { background: linear-gradient(135deg, #db2777, #be185d); }
+        .caste-section { background: linear-gradient(135deg, #65a30d, #84cc16); }
+        .ration-card-section { background: linear-gradient(135deg, #d97706, #b45309); }
+        .pvc-section { background: linear-gradient(135deg, #1e1b4b, #312e81); }
+
+        .aadhar-special-header, .pan-update-header, .caste-header, .ration-header, .pvc-header {
+            padding: 18px;
+            text-align: center;
+        }
+        .aadhar-special-header { background: linear-gradient(135deg, #ffd700, #f59e0b); }
+        .pan-update-header { background: linear-gradient(135deg, #fbcfe8, #f9a8d4); }
+        .caste-header { background: linear-gradient(135deg, #d9f99d, #bef264); }
+        .ration-header { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+        .pvc-header { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+
+        .aadhar-special-header h2, .pan-update-header h2, .caste-header h2, .ration-header h2, .pvc-header h2 {
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .aadhar-special-header h2 { color: #1e1b4b; }
+        .pan-update-header h2 { color: #831843; }
+        .caste-header h2 { color: #3f6212; }
+        .ration-header h2 { color: #1e1b4b; }
+        .pvc-header h2 { color: #1e1b4b; }
+
+        .aadhar-special-body, .pan-update-body, .caste-body, .ration-body, .pvc-body {
+            padding: 22px;
+            background: white;
+        }
+
+        .aadhar-buttons, .pan-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        .pan-buttons .pan-mobile-btn { grid-column: span 2; }
+
+        .name-change-btn, .dob-change-btn, .pan-name-btn, .pan-dob-btn, .pan-mobile-btn {
+            border-radius: 60px;
+            padding: 16px 12px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+        .name-change-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .dob-change-btn { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+        .pan-name-btn { background: linear-gradient(135deg, #0891b2, #06b6d4); }
+        .pan-dob-btn { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+        .pan-mobile-btn { background: linear-gradient(135deg, #ea580c, #f97316); }
+        .name-change-btn:hover, .dob-change-btn:hover, .pan-name-btn:hover, .pan-dob-btn:hover, .pan-mobile-btn:hover { transform: translateY(-3px); }
+
+        .btn-icon { font-size: 28px; }
+        .btn-text { color: white; font-weight: bold; font-size: 16px; }
+        .btn-small { color: rgba(255,255,255,0.8); font-size: 11px; }
+
+        .aadhar-note, .ration-note {
+            background: #e8f5e9;
+            padding: 14px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a7431;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .ration-doc-list, .caste-doc-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .ration-doc-item, .caste-doc-item {
+            background: #fffbeb;
+            border-radius: 18px;
+            padding: 14px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #d97706;
+        }
+        .caste-doc-item { background: #fef9c3; border-left-color: #65a30d; }
+        .ration-doc-icon { font-size: 28px; }
+        .ration-doc-text { font-size: 13px; font-weight: 600; }
+        .ration-doc-text small { font-size: 11px; color: #6b7280; }
+
+        .family-member-box {
+            background: #fef3c7;
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            border: 1px dashed #d97706;
+        }
+        .family-member-box h4 { color: #b45309; margin-bottom: 10px; }
+
+        .pvc-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .pvc-card-item {
+            background: #f3f4f6;
+            border-radius: 18px;
+            padding: 14px 10px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid #e5e7eb;
+            color: #1f2937;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .pvc-card-item:hover {
+            background: #fef3c7;
+            transform: scale(1.02);
+        }
+
+        .whatsapp-btn {
+            display: block;
+            background: linear-gradient(95deg, #25D366, #128C7E);
+            margin: 10px 18px 20px 18px;
+            text-align: center;
+            padding: 18px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(37,211,102,0.3);
+        }
+        .call-btn {
+            display: block;
+            background: linear-gradient(95deg, #3b82f6, #2563eb);
+            margin: 0 18px 20px 18px;
+            text-align: center;
+            padding: 14px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 11px;
+            color: #64748b;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+        .footer-image {
+            width: 220px;
+            height: auto;
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+        .services,
+        .aadhar-special,
+        .pan-update-section,
+        .whatsapp-btn,
+        .call-btn,
+        .footer {
+            content-visibility: auto;
+            contain-intrinsic-size: 800px;
+        }
+        @media (max-width: 500px) {
+            body { padding: 12px; }
+            .services { grid-template-columns: 1fr; gap: 10px; }
+            .pvc-cards-grid { grid-template-columns: 1fr; }
+            .aadhar-buttons, .pan-buttons { grid-template-columns: 1fr; }
+            .pan-buttons .pan-mobile-btn { grid-column: span 1; }
+            .ration-doc-list, .caste-doc-list { grid-template-columns: 1fr; }
+            .electronics-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>AK STORE <span>⚡LIVE</span></h1>
+        <img
+            src="/.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=1200&fm=avif&q=80"
+            srcset="/.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=400&fm=avif&q=80 400w, /.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=800&fm=avif&q=80 800w, /.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=1200&fm=avif&q=80 1200w"
+            sizes="(max-width: 650px) 100vw, 650px"
+            alt="AK Store services banner"
+            class="hero-image"
+            width="1200"
+            height="675"
+            decoding="async"
+            fetchpriority="high"
+        >
+        <div class="tagline">✅ Online Shop & CSC Center | Sahi Guidance | Kam Charge</div>
+        <div class="shop-name">📍 Shikarpur, Mahinagar</div>
+    </div>
+    <div class="flash">🔴 सभी सर्विसेस LIVE हैं | ORDER बटन पर क्लिक करें और सीधा ऑर्डर करें 🔴</div>
+
+    <!-- Image Slider -->
+    <div class="slider-container">
+        <div class="slides" id="slides">
+            <div class="slide"><div class="slide-content"><div class="poster-card"><div class="poster-title">🇮🇳 Digital India</div><div class="poster-subtitle">Power to Empower</div><div class="info-line"><span class="info-label">🪪 AADHAAR</span><span class="info-value">सो. एमडी अबुल कलाम</span></div><div class="info-line"><span class="info-label">Prop.</span><span class="info-value">MD ABUL KALAM</span></div><div class="info-line"><span class="info-label">📞 WhatsApp</span><span class="info-value">6206 921292</span></div><div class="info-line"><span class="info-label">📞 Call</span><span class="info-value">7485 84 0789</span></div><div class="info-line"><span class="info-label">📧 Email</span><span class="info-value">akstore826@gmail.com</span></div><div class="info-line"><span class="info-label">📷 Instagram</span><span class="info-value">@akstore_online_services</span></div><div class="green-badge">CSC | पेन कार्ड | आधार योग्यता | बैंकिंग</div><div class="address-text">📍 Shikarpur, Mahinagar</div></div></div></div>
+            <div class="slide"><div class="slide-content"><div class="poster-card"><div class="poster-title">🛍️ AKU AK स्टोर 🛍️</div><div class="poster-subtitle">ELECTRONICS & ONLINE SERVICES</div><div class="green-badge" style="background: #f59e0b; color: #1e1b4b;">सभी प्रकार की ऑनलाइन सेवाएँ एवं इलेक्ट्रॉनिक्स</div><div class="electronics-grid"><div class="elec-item"><div class="elec-icon">📺</div><div class="elec-name">TV/LED</div></div><div class="elec-item"><div class="elec-icon">📱</div><div class="elec-name">MOBILE</div></div><div class="elec-item"><div class="elec-icon">💻</div><div class="elec-name">LAPTOP</div></div><div class="elec-item"><div class="elec-icon">🖨️</div><div class="elec-name">PRINTER</div></div><div class="elec-item"><div class="elec-icon">💡</div><div class="elec-name">BULB</div></div><div class="elec-item"><div class="elec-icon">🌀</div><div class="elec-name">FAN</div></div><div class="elec-item"><div class="elec-icon">🔊</div><div class="elec-name">SPEAKER</div></div><div class="elec-item"><div class="elec-icon">🎧</div><div class="elec-name">HEADPHONE</div></div></div><div class="service-tags"><span class="tag">📄 पेन कार्ड</span><span class="tag">💰 मनी ट्रान्सफर</span><span class="tag">💡 बिजली बिल</span><span class="tag">👴 पेंशन</span><span class="tag">📝 ऑनलाइन फॉर्म</span><span class="tag">🪪 आधार</span><span class="tag">📜 प्रमाणपत्र</span><span class="tag">🍚 राशन कार्ड</span><span class="tag">🚂 टिकट</span><span class="tag">🗳️ वोटर</span><span class="tag">🏥 आयुष्मान</span><span class="tag">💳 PVC प्रिंट</span></div><div class="green-badge">💳 PVC कार्ड प्रिंटिंग + ऑनलाइन सेवाएँ 💳</div><div class="info-line"><span class="info-label">📞 Contact</span><span class="info-value">6206921292 | 7485840789</span></div><div class="info-line"><span class="info-label">📧 Email</span><span class="info-value">akstore826@gmail.com</span></div><div class="address-text">📍 Shikarpur, Mahinagar</div></div></div></div>
+        </div>
+        <button class="slider-btn prev" id="prevBtn">❮</button>
+        <button class="slider-btn next" id="nextBtn">❯</button>
+        <div class="dots" id="dots"></div>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="services">
+        <!-- All State LL Test Service -->
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">🚗📝</span>
+            <span class="service-name">All State LL Test</span>
+            <span class="new-badge">🔥 NEW</span>
+            <div class="registration-fee">💰 Payment: ₹1000</div>
+            <a href="https://wa.me/916206921292?text=🚗📝%20ORDER%20-%20All%20State%20LL%20Test%20(Driving%20Licence%20Learning%20Test)%20करवाना%20है%0A%0A📌%20जरूरी%20जानकारी:%0A✅%20Password%0A✅%20Application%20Number%0A✅%20Date%20of%20Birth%0A✅%20Mobile%20Number%0A%0A💰%20Payment:%20₹1000" class="order-btn">📞 ORDER NOW</a>
+        </div>
+
+        <!-- NEW SERVICES START -->
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">🌾</span>
+            <span class="service-name">Zamin Rashid</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://www.bhulagan.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">📜</span>
+            <span class="service-name">Jamabandi Panji</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://emutation.bihar.gov.in/biharBhumireport/ViewJamabandi" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">📋</span>
+            <span class="service-name">EMAPI (Amin Booking)</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://emapi.bihar.gov.in/default.aspx?ReturnUrl=%2f" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">🏞️</span>
+            <span class="service-name">Bihar Bhumi</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://biharbhumi.bihar.gov.in/Biharbhumi/" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">🌱</span>
+            <span class="service-name">Agriculture (कृषि)</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://dbtagriculture.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">📸✨</span>
+            <span class="service-name">Blur to High Quality</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://airbrush.com/photo-restoration" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">🗳️</span>
+            <span class="service-name">Voter Online Service</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">🚀</span>
+            <span class="service-name">Badta Bihar Badalta Bihar</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://state.bihar.gov.in/main/CitizenHome.html" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">🚔</span>
+            <span class="service-name">Challan Parivahan</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://echallan.parivahan.gov.in/index/accused-challan#challan_list" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">🎨🖼️</span>
+            <span class="service-name">Photo to Animation</span>
+            <span class="new-badge">🔥 NEW</span>
+            <a href="https://bgbye.io/?ref=futuretools.io" target="_blank" rel="noopener noreferrer" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <!-- REFERRAL SERVICES -->
+        <div class="service-card" style="border: 2px solid #4285F4;">
+            <span class="service-icon">💚</span>
+            <span class="service-name">Google Pay</span>
+            <span class="new-badge">REFER & EARN</span>
+            <div class="referral-link">Earn ₹21 on first payment</div>
+            <a href="https://gpay.app.goo.gl/invite-t1dd4l" target="_blank" rel="noopener noreferrer" class="referral-btn" style="background: linear-gradient(95deg, #4285F4, #34A853);">📱 Download GPay</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #5A2D82;">
+            <span class="service-icon">📱</span>
+            <span class="service-name">PhonePe</span>
+            <span class="new-badge">REFER & EARN</span>
+            <div class="referral-link">Super simple UPI payments</div>
+            <a href="https://phon.pe/xsm1pd0x" target="_blank" rel="noopener noreferrer" class="referral-btn" style="background: linear-gradient(95deg, #5A2D82, #7C3AED);">📱 Download PhonePe</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #00B4D8;">
+            <span class="service-icon">💰</span>
+            <span class="service-name">Navi UPI</span>
+            <span class="new-badge">REFER & EARN</span>
+            <div class="referral-link">Code: tpQ9LR | Get ₹10 cashback</div>
+            <a href="https://r.navi.com/S72UZB" target="_blank" rel="noopener noreferrer" class="referral-btn" style="background: linear-gradient(95deg, #00B4D8, #0077B6);">📱 Download Navi</a>
+        </div>
+
+        <div class="service-card" style="border: 2px solid #FF5E00;">
+            <span class="service-icon">💛</span>
+            <span class="service-name">Super.money</span>
+            <span class="new-badge">REFER & EARN</span>
+            <div class="referral-link">Up to 5% cashback on UPI</div>
+            <a href="https://link.super.money/8UU7IBXr21b" target="_blank" rel="noopener noreferrer" class="referral-btn" style="background: linear-gradient(95deg, #FF5E00, #FF8C00);">📱 Download Super.money</a>
+        </div>
+
+        <!-- PASSPORT SERVICE -->
+        <div class="service-card" style="border: 2px solid #059669;">
+            <span class="service-icon">🛂</span>
+            <span class="service-name">Passport Service</span>
+            <span class="active-badge">✅ ACTIVE</span>
+            <a href="https://wa.me/916206921292?text=🛂%20ORDER%20-%20Passport%20बनवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20वोटर%20आईडी%0A✅%20जन्म%20प्रमाण%20पत्र%0A✅%20पासपोर्ट%20साइज%20फोटो%20(White%20BG)%0A✅%20मोबाइल%20नंबर%0A✅%20ईमेल%20आईडी%0A%0A📌%20पता%20प्रमाण%20के%20लिए:%0A✅%20बिजली%20बिल%20/%20पानी%20बिल%0A✅%20बैंक%20पासबुक%0A✅%20राशन%20कार्ड" class="order-btn">📞 ORDER NOW</a>
+        </div>
+
+        <!-- PVC CARD PRINT - WITHOUT QR CODE -->
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">💳</span>
+            <span class="service-name">PVC Card Print</span>
+            <span class="new-badge">All Cards</span>
+            <div class="registration-fee">💰 Price: ₹60 per card</div>
+            <div class="payment-note">💳 Payment के बाद Print होगा</div>
+            <a href="https://wa.me/916206921292?text=💳%20ORDER%20-%20PVC%20Card%20Print%20करवाना%20है%0A%0A📌%20जरूरी%20जानकारी:%0A✅%20कार्ड%20की%20डिजिटल%20फाइल%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20कार्ड%20पर%20छपने%20वाली%20जानकारी%0A✅%20किस%20कार्ड%20का%20प्रिंट%20चाहिए%0A%0A💰%20Price:%20₹60%20per%20card%0A💳%20Payment%20के%20बाद%20Print%20होगा%0A📱%20UPI%20ID:%207485840789@okbizaxis" class="order-btn">📞 ORDER NOW</a>
+        </div>
+
+        <!-- Existing Services -->
+        <div class="service-card" style="border: 2px solid #ffd700;">
+            <span class="service-icon">📱</span>
+            <span class="service-name">Aadhar Mobile Link</span>
+            <span class="new-badge">🔥 NEW</span>
+            <div class="registration-fee">💰 Charge: ₹999</div>
+            <a href="https://onlineshop123.store/dashboard.php" target="_blank" class="order-btn">🔗 क्लिक करें</a>
+        </div>
+
+        <div class="service-card"><span class="service-icon">🏥</span><span class="service-name">Ayushman Card</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Ayushman%20Card%20बनवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20राशन%20कार्ड%0A✅%20निवास%20प्रमाण%20पत्र%0A✅%20आय%20प्रमाण%20पत्र%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20मोबाइल%20नंबर" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">📝</span><span class="service-name">Scholarship, Job, Pension</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Bihar%20Govt%20Form%20भरवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20जाति%20प्रमाण%20पत्र%0A✅%20आय%20प्रमाण%20पत्र%0A✅%20निवास%20प्रमाण%20पत्र%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20शैक्षणिक%20प्रमाण%20पत्र%0A✅%20मोबाइल%20नंबर" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">📄</span><span class="service-name">Income, Caste, Residence</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Certificate%20बनवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20राशन%20कार्ड%0A✅%20वोटर%20आईडी%0A✅%20बैंक%20पासबुक%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20भूमि%20दस्तावेज%0A✅%20मोबाइल%20नंबर" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🌾</span><span class="service-name">Land, LPC, Mutation</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20भूमि%20का%20काम%20कराना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20पुराना%20खतियान%0A✅%20आधार%20कार्ड%0A✅%20ताजिया%20/%20नक्शा%0A✅%20बैंक%20पासबुक%0A✅%20विक्रय%20पत्र%0A✅%20उत्तराधिकार%20प्रमाण%0A✅%20पासपोर्ट%20साइज%20फोटो" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">💡</span><span class="service-name">Electricity / Water Bill</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20बिजली%20बिल%20भरना%20है%0A%0A📌%20जरूरी%20जानकारी:%0A✅%20पुराना%20बिल%20/%20कनेक्शन%20नंबर%0A✅%20मोबाइल%20नंबर%0A✅%20आधार%20कार्ड%20(नया%20कनेक्शन)%0A✅%20निवास%20प्रमाण%0A✅%20जमीन%20का%20कागज" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🚂</span><span class="service-name">Train/Bus/Flight Ticket</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20टिकट%20चाहिए%0A%0A📌%20जरूरी%20जानकारी:%0A✅%20आधार%20कार्ड%20/%20कोई%20पहचान%20पत्र%0A✅%20मोबाइल%20नंबर%0A✅%20ईमेल%20आईडी%0A✅%20यात्रा%20का%20विवरण" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">📱</span><span class="service-name">Mobile / DTH Recharge</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Recharge%20कराना%20है%0A%0A📌%20जरूरी%20जानकारी:%0A✅%20मोबाइल%20नंबर%20/%20DTH%20कस्टमर%20ID%0A✅%20ऑपरेटर%20का%20नाम%0A✅%20रिचार्ज%20राशि" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🏷️</span><span class="service-name">FASTag</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20FASTag%20चाहिए%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20वाहन%20RC%20(Registration%20Certificate)%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20मोबाइल%20नंबर" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🏦</span><span class="service-name">Money Transfer, AEPS</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Money%20Transfer%20चाहिए%0A%0A📌%20जरूरी%20जानकारी:%0A✅%20बैंक%20पासबुक%0A✅%20आधार%20कार्ड%0A✅%20डेबिट%20कार्ड%0A✅%20मोबाइल%20नंबर" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🛡️</span><span class="service-name">Insurance & Loan</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Loan%20चाहिए%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20आय%20प्रमाण%20पत्र%0A✅%20बैंक%20स्टेटमेंट%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20पता%20प्रमाण" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">📚</span><span class="service-name">SSC, Railway, Exam Form</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Exam%20Form%20भरवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20जन्म%20प्रमाण%20पत्र%0A✅%20शैक्षणिक%20प्रमाण%20पत्र%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20सिग्नेचर%0A✅%20मोबाइल%20नंबर" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🖨️</span><span class="service-name">Print, Copy, Lamination</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Print%20करानी%20है%0A%0A📌%20जरूरी%20जानकारी:%0A✅%20मूल%20दस्तावेज%0A✅%20फोटो%20(लैमिनेशन%20के%20लिए)%0A✅%20कॉपी%20की%20संख्या" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🗳️</span><span class="service-name">Voter ID Card</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Voter%20ID%20बनवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20अपना%20आधार%20कार्ड%0A✅%20आधार%20लिंक%20मोबाइल%20नंबर%0A✅%20पासपोर्ट%20साइज%20फोटो%0A👧%20लड़की:%20माँ-बाप%20का%20आधार%0A👦%20लड़का:%20बाप%20का%20वोटर%20कार्ड%20+%20अंगूठा%20+%20सिग्नेचर" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🍚</span><span class="service-name">Ration Card</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Ration%20Card%20बनवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20बैंक%20पासबुक%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20सिग्नेचर%20/%20अंगूठा%0A✅%20परिवार%20ग्रुप%20फोटो%0A✅%20मोबाइल%20नंबर%0A✅%20निवास%20प्रमाण%20पत्र%0A✅%20आय%20प्रमाण%20पत्र%0A👨‍👩‍👧‍👦%20सभी%20सदस्यों%20का%20आधार%20+%20फोटो" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🆔</span><span class="service-name">PAN Card</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20PAN%20Card%20बनवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20जन्म%20प्रमाण%20पत्र%0A✅%20वोटर%20आईडी%0A✅%20ड्राइविंग%20लाइसेंस%0A✅%20बैंक%20पासबुक" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">🚗</span><span class="service-name">Driving Licence</span><span class="live-badge">LIVE</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Driving%20Licence%20बनवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20सिग्नेचर%0A✅%20आधार%20कार्ड%0A✅%20मोबाइल%20नंबर%0A✅%20ब्लड%20ग्रुप%0A✅%20निवास%20प्रमाण" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">⭐</span><span class="service-name">PAN Update</span><span class="new-badge">NEW</span><a href="https://wa.me/916206921292?text=ORDER%20-%20PAN%20Card%20Update%20करवाना%20है%0A%0A📌%20जरूरी%20जानकारी:%0A✅%20PAN%20Number%0A✅%20आधार%20कार्ड%0A✅%20नया%20नाम%20/%20नई%20DOB%20/%20नया%20मोबाइल%20नंबर" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">📜</span><span class="service-name">Caste Certificate</span><span class="new-badge">NEW</span><a href="https://wa.me/916206921292?text=ORDER%20-%20Caste%20Certificate%20बनवाना%20है%0A%0A📌%20जरूरी%20दस्तावेज:%0A✅%20आधार%20कार्ड%0A✅%20राशन%20कार्ड%0A✅%20वोटर%20आईडी%0A✅%20पासपोर्ट%20साइज%20फोटो%0A✅%20माता-पिता%20का%20जाति%20प्रमाण%20पत्र%0A✅%20परिवार%20का%20आधार%20कार्ड%0A✅%20मोबाइल%20नंबर" class="order-btn">📞 ORDER NOW</a></div>
+        <div class="service-card"><span class="service-icon">📥</span><span class="service-name">Download PAN (e-PAN)</span><span class="new-badge">NEW</span><a href="https://www.onlineservices.proteantech.in/paam/requestAndDownloadEPAN.html" target="_blank" class="order-btn">📥 Download करें</a></div>
+        <div class="service-card"><span class="service-icon">🚀</span><span class="service-name">Fast Print Portal</span><span class="new-badge">NEW</span><div class="registration-fee">💸 Registration Fee: ₹499</div><a href="https://fastprintportal.site" target="_blank" class="order-btn">📝 रजिस्ट्रेशन करें</a></div>
+        <div class="service-card"><span class="service-icon">📥</span><span class="service-name">Download Aadhar (UIDAI)</span><span class="new-badge">NEW</span><div class="registration-fee">✅ Official Portal</div><a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank" class="order-btn">📥 अभी डाउनलोड करें</a></div>
+    </div>
+
+    <!-- Aadhar Special Section -->
+    <div class="aadhar-special">
+        <div class="aadhar-special-header"><h2>🪪 Aadhar Card Update</h2><p>बिना दस्तावेज़ के | 18+ Only | Fast Service</p></div>
+        <div class="aadhar-special-body">
+            <div class="aadhar-buttons">
+                <a href="https://wa.me/916206921292?text=ORDER%20-%20Aadhar%20Card%20NAME%20CHANGE%20करवाना%20है" class="name-change-btn"><span class="btn-icon">📝</span><div><div class="btn-text">Name Change Order</div><div class="btn-small">पूरा नाम बदले</div></div></a>
+                <a href="https://wa.me/916206921292?text=ORDER%20-%20Aadhar%20Card%20DOB%20CHANGE%20करवाना%20है" class="dob-change-btn"><span class="btn-icon">🎂</span><div><div class="btn-text">DOB Change Order</div><div class="btn-small">जन्म तिथि बदले</div></div></a>
+            </div>
+            <div class="aadhar-note">📌 केवल 18 साल से उपर वालों के लिए | बिना दस्तावेज़ के नाम और DOB चेंज</div>
+        </div>
+    </div>
+
+    <!-- PAN Card Update Section -->
+    <div class="pan-update-section">
+        <div class="pan-update-header"><h2>🆔 PAN Card Update Service</h2><p>बिना दस्तावेज़ के | Fast & Reliable</p></div>
+        <div class="pan-update-body">
+            <div class="pan-buttons">
+                <a href="https://wa.me/916206921292?text=ORDER%20-%20PAN%20Card%20NAME%20CHANGE%20करवाना%20है" class="pan-name-btn"><span class="btn-icon">📝</span><div><div class="btn-text">Name Change</div><div class="btn-small">PAN में नाम बदले</div></div></a>
+                <a href="https://wa.me/916206921292?text=ORDER%20-%20PAN%20Card%20DOB%20CHANGE%20करवाना%20है" class="pan-dob-btn"><span class="btn-icon">🎂</span><div><div class="btn-text">DOB Change</div><div class="btn-small">जन्म तिथि बदले</div></div></a>
+                <a href="https://wa.me/916206921292?text=ORDER%20-%20PAN%20Card%20MOBILE%20NUMBER%20CHANGE%20करवाना%20है" class="pan-mobile-btn"><span class="btn-icon">📱</span><div><div class="btn-text">Mobile Number Change</div><div class="btn-small">मोबाइल नंबर बदले</div></div></a>
+            </div>
+            <div class="aadhar-note" style="border-left-color: #db2777;">📌 PAN Card में नाम, DOB और मोबाइल नंबर बदला जाता है | तुरंत अपडेट</div>
+        </div>
+    </div>
+
+    <!-- WhatsApp & Call Buttons -->
+    <a href="https://wa.me/916206921292" class="whatsapp-btn" target="_blank">💬 Direct WhatsApp Booking – Click Here</a>
+    <a href="tel:6206921292" class="call-btn">📞 Call Now: 6206921292</a>
+
+    <div class="footer">
+        <img
+            src="/.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=400&fm=avif&q=80"
+            srcset="/.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=400&fm=avif&q=80 400w, /.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=800&fm=avif&q=80 800w, /.netlify/images?url=%2Fassets%2Fhero-akstore.20260423.svg&w=1200&fm=avif&q=80 1200w"
+            sizes="220px"
+            alt="AK Store decorative footer visual"
+            class="footer-image"
+            width="220"
+            height="124"
+            loading="lazy"
+            decoding="async"
+        >
+        ⚡ Fast Service | Sahi Guidance | Kam Charge<br>
+        🏪 AK STORE – Online Shop & CSC Center<br>
+        📍 Shikarpur, Mahinagar<br>
+        📞 6206921292 | 7485840789 | 📧 akstore826@gmail.com<br>
+        🙏 Dhanyawaad 🙏
+    </div>
+</div>
+</body>
+</html>

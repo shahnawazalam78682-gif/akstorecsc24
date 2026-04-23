@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">AK Store CSC Services</title>
+  <desc id="desc">Decorative banner with green gradient and service highlights.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a3d1a"/>
+      <stop offset="50%" stop-color="#1a7431"/>
+      <stop offset="100%" stop-color="#0f5c26"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1040" cy="120" r="180" fill="#ffffff" opacity="0.08"/>
+  <circle cx="180" cy="620" r="220" fill="#ffffff" opacity="0.06"/>
+  <text x="100" y="220" fill="#ffffff" font-family="Poppins, Segoe UI, sans-serif" font-size="74" font-weight="700">AK STORE</text>
+  <text x="100" y="280" fill="#ffffff" font-family="Poppins, Segoe UI, sans-serif" font-size="38" font-weight="500">Online Shop and CSC Center</text>
+  <rect x="100" y="340" width="440" height="74" rx="37" fill="url(#pill)"/>
+  <text x="320" y="388" fill="#1e1b4b" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="30" font-weight="700">Fast Digital Services</text>
+  <text x="100" y="470" fill="#dcfce7" font-family="Poppins, Segoe UI, sans-serif" font-size="30" font-weight="600">Aadhaar | PAN | Ration | Certificates</text>
+  <text x="100" y="525" fill="#dcfce7" font-family="Poppins, Segoe UI, sans-serif" font-size="30" font-weight="600">Ticketing | Utility Bills | PVC Cards</text>
+  <text x="100" y="595" fill="#fef3c7" font-family="Poppins, Segoe UI, sans-serif" font-size="28" font-weight="500">Shikarpur, Mahinagar</text>
+</svg>
